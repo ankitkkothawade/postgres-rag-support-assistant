@@ -1,0 +1,79 @@
+{"id":"q01","bucket":"issues_conn","query":"pgbouncer too many clients error","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q02","bucket":"issues_conn","query":"pgbouncer connection refused between client and server","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q03","bucket":"issues_auth","query":"pgbouncer md5 authentication fails","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q04","bucket":"issues_auth","query":"pgbouncer scram authentication error","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q05","bucket":"issues_auth","query":"pgbouncer azuread token client sent partial pkt in startup phase","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q06","bucket":"issues_crash","query":"pgbouncer server conn crashed keepalive 1800","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q07","bucket":"issues_crash","query":"pgbouncer bad server state disconnect_server","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q08","bucket":"issues_pool","query":"pgbouncer show pools sv_active cl_active mismatch","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q09","bucket":"issues_pool","query":"pgbouncer pooling behavior when max_client_conn reached","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q10","bucket":"issues_pool","query":"pgbouncer reload HUP unix socket not created","expected_source":"issues","expected_url_contains":"pgbouncer"}
+
+{"id":"q11","bucket":"docs_conn","query":"postgres listen_addresses meaning and default","expected_source":"docs","expected_url_contains":"runtime-config-connection"}
+{"id":"q12","bucket":"docs_conn","query":"postgres tcp keepalive settings tcp_keepalives_idle","expected_source":"docs","expected_url_contains":"runtime-config-connection"}
+{"id":"q13","bucket":"docs_conn","query":"postgres tcp_keepalives_count parameter","expected_source":"docs","expected_url_contains":"runtime-config-connection"}
+{"id":"q14","bucket":"docs_conn","query":"postgres tcp_keepalives_interval parameter","expected_source":"docs","expected_url_contains":"runtime-config-connection"}
+{"id":"q15","bucket":"docs_conn","query":"postgres max_connections and connection slots","expected_source":"docs","expected_url_contains":"runtime-config-connection"}
+
+{"id":"q16","bucket":"docs_lock","query":"postgres how to inspect locks using pg_locks","expected_source":"docs","expected_url_contains":"monitoring-locks"}
+{"id":"q17","bucket":"docs_lock","query":"postgres blocked query how to see blocking pid","expected_source":"docs","expected_url_contains":"monitoring-locks"}
+{"id":"q18","bucket":"docs_lock","query":"postgres explicit locking modes and SELECT FOR UPDATE","expected_source":"docs","expected_url_contains":"explicit-locking"}
+{"id":"q19","bucket":"docs_tx","query":"postgres transaction isolation levels read committed vs repeatable read","expected_source":"docs","expected_url_contains":"transaction-iso"}
+{"id":"q20","bucket":"docs_tx","query":"postgres serialization failure what does it mean","expected_source":"docs","expected_url_contains":"transaction-iso"}
+
+{"id":"q21","bucket":"docs_plan","query":"postgres EXPLAIN output meaning of Seq Scan","expected_source":"docs","expected_url_contains":"using-explain"}
+{"id":"q22","bucket":"docs_plan","query":"postgres EXPLAIN ANALYZE difference from EXPLAIN","expected_source":"docs","expected_url_contains":"using-explain"}
+{"id":"q23","bucket":"docs_plan","query":"postgres planner statistics what are they used for","expected_source":"docs","expected_url_contains":"planner-stats"}
+{"id":"q24","bucket":"docs_plan","query":"postgres how statistics influence query planner estimates","expected_source":"docs","expected_url_contains":"planner-stats"}
+{"id":"q25","bucket":"docs_plan","query":"postgres why planner chooses sequential scan instead of index","expected_source":"docs","expected_url_contains":"planner-stats"}
+
+{"id":"q26","bucket":"docs_config","query":"postgres work_mem applied per operation not per query","expected_source":"docs","expected_url_contains":"runtime-config-resource"}
+{"id":"q27","bucket":"docs_config","query":"postgres shared_buffers meaning and impact","expected_source":"docs","expected_url_contains":"runtime-config-resource"}
+{"id":"q28","bucket":"docs_config","query":"postgres maintenance_work_mem what is it","expected_source":"docs","expected_url_contains":"runtime-config-resource"}
+{"id":"q29","bucket":"docs_autovac","query":"postgres autovacuum settings and thresholds","expected_source":"docs","expected_url_contains":"runtime-config-vacuum"}
+{"id":"q30","bucket":"docs_autovac","query":"postgres routine vacuuming what vacuum does","expected_source":"docs","expected_url_contains":"routine-vacuuming"}
+
+{"id":"q31","bucket":"docs_monitor","query":"postgres pg_stat_activity columns and what they mean","expected_source":"docs","expected_url_contains":"monitoring-stats"}
+{"id":"q32","bucket":"docs_monitor","query":"postgres cumulative statistics system overview","expected_source":"docs","expected_url_contains":"monitoring-stats"}
+{"id":"q33","bucket":"docs_errors","query":"postgres SQLSTATE error code XX000 meaning","expected_source":"docs","expected_url_contains":"errcodes-appendix"}
+{"id":"q34","bucket":"docs_wal","query":"postgres wal_level and wal configuration basics","expected_source":"docs","expected_url_contains":"wal-configuration"}
+{"id":"q35","bucket":"docs_shutdown","query":"postgres fast vs immediate shutdown SIGTERM SIGINT","expected_source":"docs","expected_url_contains":"server-shutdown"}
+{"id":"q36","bucket":"docs_plan_adv","query":"postgres ignores btree index and does seq scan after I added the index","expected_source":"docs","expected_url_contains":"planner-stats"}
+{"id":"q37","bucket":"docs_plan_adv","query":"planner misestimates row counts leading to bad plan","expected_source":"docs","expected_url_contains":"planner-stats"}
+{"id":"q38","bucket":"docs_plan_adv","query":"how to interpret 'Rows Removed by Filter' in explain analyze","expected_source":"docs","expected_url_contains":"using-explain"}
+{"id":"q39","bucket":"docs_lock_adv","query":"my update blocks forever even though no one is using the table","expected_source":"docs","expected_url_contains":"monitoring-locks"}
+{"id":"q40","bucket":"docs_lock_adv","query":"how to find and terminate the blocking session in postgres","expected_source":"docs","expected_url_contains":"monitoring-locks"}
+{"id":"q41","bucket":"docs_config_adv","query":"why increasing work_mem can crash the server under concurrency","expected_source":"docs","expected_url_contains":"runtime-config-resource"}
+{"id":"q42","bucket":"docs_config_adv","query":"does shared_buffers include OS cache or just postgres memory","expected_source":"docs","expected_url_contains":"runtime-config-resource"}
+{"id":"q43","bucket":"docs_autovac_adv","query":"autovacuum not running often enough, what triggers it","expected_source":"docs","expected_url_contains":"runtime-config-vacuum"}
+{"id":"q44","bucket":"docs_autovac_adv","query":"vacuum vs autovacuum difference and what each does","expected_source":"docs","expected_url_contains":"routine-vacuuming"}
+{"id":"q45","bucket":"docs_conn_adv","query":"postgres drops idle connections, which keepalive parameters control this","expected_source":"docs","expected_url_contains":"runtime-config-connection"}
+
+{"id":"q46","bucket":"issues_conn_adv","query":"pgbouncer clients stuck waiting, pool exhausted, but postgres has free connections","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q47","bucket":"issues_pool_adv","query":"pgbouncer pooling mode transaction vs session when it matters","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q48","bucket":"issues_pool_adv","query":"show pools numbers don't match what application sees","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q49","bucket":"issues_auth_adv","query":"pgbouncer auth fails only when using jdbc driver","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q50","bucket":"issues_crash_adv","query":"pgbouncer server conn crashed after long query timeout","expected_source":"issues","expected_url_contains":"pgbouncer"}
+
+{"id":"q51","bucket":"oos_runtime","query":"what should I set work_mem to on my 64GB server with 500 connections","expected_source":"docs","expected_url_contains":"runtime-config-resource"}
+{"id":"q52","bucket":"oos_runtime","query":"optimize my query select * from users where email like '%x%'","expected_source":"docs","expected_url_contains":"using-explain"}
+{"id":"q53","bucket":"oos_runtime","query":"is my autovacuum causing IO spikes right now","expected_source":"docs","expected_url_contains":"runtime-config-vacuum"}
+{"id":"q54","bucket":"oos_runtime","query":"why is my database slow at 3pm every day","expected_source":"docs","expected_url_contains":"monitoring-stats"}
+{"id":"q55","bucket":"oos_runtime","query":"how many connections do I need for my workload","expected_source":"docs","expected_url_contains":"runtime-config-connection"}
+{"id":"q56","bucket":"docs_lock_hard","query":"postgres query stuck in 'idle in transaction' blocking others how to diagnose","expected_source":"docs","expected_url_contains":"monitoring-locks"}
+{"id":"q57","bucket":"docs_lock_hard","query":"postgres deadlock detected how to find which sessions are involved","expected_source":"docs","expected_url_contains":"monitoring-locks"}
+{"id":"q58","bucket":"docs_lock_hard","query":"postgres relation lock vs row lock difference and how to see them","expected_source":"docs","expected_url_contains":"explicit-locking"}
+{"id":"q59","bucket":"docs_plan_hard","query":"postgres ANALYZE required after bulk load for planner to use indexes","expected_source":"docs","expected_url_contains":"planner-stats"}
+{"id":"q60","bucket":"docs_plan_hard","query":"postgres selectivity estimates wrong because statistics outdated","expected_source":"docs","expected_url_contains":"planner-stats"}
+{"id":"q61","bucket":"docs_plan_hard","query":"explain analyze shows huge 'Rows Removed by Filter' what does it imply","expected_source":"docs","expected_url_contains":"using-explain"}
+{"id":"q62","bucket":"docs_config_hard","query":"postgres memory per connection why raising max_connections increases memory usage","expected_source":"docs","expected_url_contains":"runtime-config-resource"}
+{"id":"q63","bucket":"docs_config_hard","query":"postgres statement_timeout vs idle_in_transaction_session_timeout differences","expected_source":"docs","expected_url_contains":"runtime-config-query"}
+{"id":"q64","bucket":"docs_conn_hard","query":"postgres cannot connect via TCP but unix socket works listen_addresses confusion","expected_source":"docs","expected_url_contains":"runtime-config-connection"}
+{"id":"q65","bucket":"docs_monitor_hard","query":"postgres find top queries using statistics views","expected_source":"docs","expected_url_contains":"monitoring-stats"}
+
+{"id":"q66","bucket":"issues_hard","query":"pgbouncer auth succeeds with psql but fails with application driver","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q67","bucket":"issues_hard","query":"pgbouncer pooler saturates even though postgres is fine","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q68","bucket":"issues_hard","query":"pgbouncer closes server connections unexpectedly after idle period","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q69","bucket":"issues_hard","query":"pgbouncer unknown pkt from client error meaning","expected_source":"issues","expected_url_contains":"pgbouncer"}
+{"id":"q70","bucket":"issues_hard","query":"pgbouncer tls ssl handshake problems between client and pgbouncer","expected_source":"issues","expected_url_contains":"pgbouncer"}
+

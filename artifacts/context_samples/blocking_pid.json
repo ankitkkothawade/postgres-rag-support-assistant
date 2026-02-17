@@ -1,0 +1,79 @@
+{
+  "query": "pg_locks blocked query how to see blocking pid",
+  "decision": {
+    "confidence": "high",
+    "reason": null,
+    "top1_score": 0.6186978816986084,
+    "top2_score": 0.614067792892456,
+    "gap": 0.004630088806152344,
+    "sources": [
+      "https://www.postgresql.org/docs/current/monitoring-locks.html",
+      "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "https://www.postgresql.org/docs/current/monitoring-locks.html"
+    ]
+  },
+  "k": 8,
+  "evidence": [
+    {
+      "url": "https://www.postgresql.org/docs/current/monitoring-locks.html",
+      "snippets": [
+        {
+          "chunk_id": "fbc6eef8f8e2f92b",
+          "score": 0.6186978816986084,
+          "text": "pg_locks  view appear in  Section 53.13 . For more information on locking and managing concurrency with  PostgreSQL , refer to  Chapter 13 .               27.2. The Cumulative Statistics System       27.4. Progress Reporting"
+        },
+        {
+          "chunk_id": "52cfd778893c1dc0",
+          "score": 0.5964547991752625,
+          "text": "pg_locks  system table. It allows the database administrator to view information about the outstanding locks in the lock manager. For example, this capability can be used to:  View all the locks currently outstanding, all the locks on relat"
+        }
+      ]
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "snippets": [
+        {
+          "chunk_id": "3f7df293c5a56f73",
+          "score": 0.614067792892456,
+          "text": "cannot safely be executed concurrently with other operations on the same table, so it obtains an  ACCESS EXCLUSIVE  lock on the table to enforce that.)  To examine a list of the currently outstanding locks in a database server, use the  pg_"
+        },
+        {
+          "chunk_id": "3f87f4f01a2e5d52",
+          "score": 0.5411421656608582,
+          "text": "is not guaranteed to be applied before the locking function is executed. This might cause some locks to be acquired that the application was not expecting, and hence would fail to release (until it ends the session). From the point of view"
+        }
+      ]
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "snippets": [
+        {
+          "chunk_id": "ee89e1ec973dff9b",
+          "score": 0.559801459312439,
+          "text": "or  SELECT FOR SHARE  which not only can block other transactions but cause disk access.  Predicate locks in  PostgreSQL , like in most other database systems, are based on data actually accessed by a transaction. These will show in the  pg"
+        }
+      ]
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+      "snippets": [
+        {
+          "chunk_id": "92e8730a2545211c",
+          "score": 0.5293764472007751,
+          "text": "Waiting while acquiring a contended spinlock.  VacuumDelay  Waiting in a cost-based vacuum delay point.  VacuumTruncate  Waiting to acquire an exclusive lock to truncate off any empty pages at the end of a table vacuumed.  WalSummarizerErro"
+        }
+      ]
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+      "snippets": [
+        {
+          "chunk_id": "4b5991c804d264f7",
+          "score": 0.5257241129875183,
+          "text": "lock held by autovacuum, lock acquisition will interrupt the autovacuum. For conflicting lock modes, see  Table 13.2 . However, if the autovacuum is running to prevent transaction ID wraparound (i.e., the autovacuum query name in the  pg_st"
+        }
+      ]
+    }
+  ],
+  "context": "SOURCE: https://www.postgresql.org/docs/current/monitoring-locks.html\n- (0.619) pg_locks  view appear in  Section 53.13 . For more information on locking and managing concurrency with  PostgreSQL , refer to  Chapter 13 .               27.2. The Cumulative Statistics System       27.4. Progress Reporting\n- (0.596) pg_locks  system table. It allows the database administrator to view information about the outstanding locks in the lock manager. For example, this capability can be used to:  View all the locks currently outstanding, all the locks on relat\n\nSOURCE: https://www.postgresql.org/docs/current/explicit-locking.html\n- (0.614) cannot safely be executed concurrently with other operations on the same table, so it obtains an  ACCESS EXCLUSIVE  lock on the table to enforce that.)  To examine a list of the currently outstanding locks in a database server, use the  pg_\n- (0.541) is not guaranteed to be applied before the locking function is executed. This might cause some locks to be acquired that the application was not expecting, and hence would fail to release (until it ends the session). From the point of view\n\nSOURCE: https://www.postgresql.org/docs/current/transaction-iso.html\n- (0.560) or  SELECT FOR SHARE  which not only can block other transactions but cause disk access.  Predicate locks in  PostgreSQL , like in most other database systems, are based on data actually accessed by a transaction. These will show in the  pg\n\nSOURCE: https://www.postgresql.org/docs/current/monitoring-stats.html\n- (0.529) Waiting while acquiring a contended spinlock.  VacuumDelay  Waiting in a cost-based vacuum delay point.  VacuumTruncate  Waiting to acquire an exclusive lock to truncate off any empty pages at the end of a table vacuumed.  WalSummarizerErro\n\nSOURCE: https://www.postgresql.org/docs/current/routine-vacuuming.html\n- (0.526) lock held by autovacuum, lock acquisition will interrupt the autovacuum. For conflicting lock modes, see  Table 13.2 . However, if the autovacuum is running to prevent transaction ID wraparound (i.e., the autovacuum query name in the  pg_st"
+}

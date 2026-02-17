@@ -1,0 +1,99 @@
+{
+  "query": "PGBOUNCER server conn crashed keepalive 1800",
+  "decision": {
+    "confidence": "high",
+    "reason": null,
+    "top1_score": 0.6967471837997437,
+    "top2_score": 0.6746855974197388,
+    "gap": 0.022061586380004883,
+    "sources": [
+      "https://github.com/pgbouncer/pgbouncer/issues/1376",
+      "https://github.com/pgbouncer/pgbouncer/issues/1092",
+      "https://github.com/pgbouncer/pgbouncer/issues/847"
+    ]
+  },
+  "k": 8,
+  "evidence": [
+    {
+      "url": "https://github.com/pgbouncer/pgbouncer/issues/1376",
+      "snippets": [
+        {
+          "chunk_id": "issue-1376",
+          "score": 0.6967471837997437,
+          "text": "Title: pgbouncer error: FATAL @src/objects.c:1387 in function disconnect_server(): bad server state: 9  Problem: Hi!  we've experiencing an issue with pgbouncer. We have 3 instances with \"so_reuseport = 1\" option 2 instance fail in same tim"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pgbouncer/pgbouncer/issues/1092",
+      "snippets": [
+        {
+          "chunk_id": "issue-1092",
+          "score": 0.6746855974197388,
+          "text": "Title: PGBOUNCER \"server conn crashed?\" Error  Problem: Pgbouncer returns this error frequently on many of my database connections. I can't figure out what exactly is causing this error.\r \r `2024-06-12 13:02:23.005 +03 [2865569] LOG C-0x560"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pgbouncer/pgbouncer/issues/847",
+      "snippets": [
+        {
+          "chunk_id": "issue-847",
+          "score": 0.6616182923316956,
+          "text": "Title: FATAL ERROR - pgbouncer exit - @src/server.c:590 in function server_proto(): server_proto: server in bad state: 14  Problem: **We have a pgbouncer running with theres version:**\r PgBouncer 1.19.0\r libevent 2.1.11-stable\r adns: c-ares"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pgbouncer/pgbouncer/issues/826",
+      "snippets": [
+        {
+          "chunk_id": "issue-826",
+          "score": 0.6225187182426453,
+          "text": "Title: pgbouncer crash due to put_in_order: found existing elem  Problem: Had a rather unfortunate crash this morning under relatively heavy load:\r \r ```\r PgBouncer 1.18.0, libevent 2.1.8-stable (epoll), adns: c-ares 1.14.0, tls: OpenSSL 1."
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pgbouncer/pgbouncer/issues/1086",
+      "snippets": [
+        {
+          "chunk_id": "issue-1086",
+          "score": 0.6101831793785095,
+          "text": "Title: Establishing more client connections than max_client_conn rejects all connections  Problem: Pgbouncer Version: `v1.17`\r \r `pgbouncer.ini` : \r \r ```\r [databases]\r     storagegopg_1 = host=<rds-endpoint> port=5432 dbname=storagegopg po"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pgbouncer/pgbouncer/issues/975",
+      "snippets": [
+        {
+          "chunk_id": "issue-975",
+          "score": 0.593860924243927,
+          "text": "Title: (bug or feature) In case of incorrect connection string \"infinite\" error in pgbouncer/postgresql logs >FATAL: database \"*\" does not exist  Problem: **psql -h xxx -U yyu6576 -d fgh456 -p 6432**\r \r **pgbouncer.ini**\r ```\r [databases]"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pgbouncer/pgbouncer/issues/1198",
+      "snippets": [
+        {
+          "chunk_id": "issue-1198",
+          "score": 0.548159658908844,
+          "text": "Title: SIGQUIT in 1.23.* still Not Compatible with old SIGTERM  Problem: ### Issue Summary\r The behavior of exit codes for signals has changed in pgbouncer version 1.23.*, causing incompatibility issues, particularly in systemd units config"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pgbouncer/pgbouncer/issues/1207",
+      "snippets": [
+        {
+          "chunk_id": "issue-1207",
+          "score": 0.547798216342926,
+          "text": "Title: PGbouncer 1.23.0 doesn't create unix sockets on HUP  Problem: You have to restart PGB for it to create sockets.\r \r Replication: \r 1: add a pgbouncer systemd file\r ```\r [Service]\r Type=simple\r User=ubuntu\r ExecStart=/usr/local/bin/pgb"
+        }
+      ]
+    }
+  ],
+  "context": "SOURCE: https://github.com/pgbouncer/pgbouncer/issues/1376\n- (0.697) Title: pgbouncer error: FATAL @src/objects.c:1387 in function disconnect_server(): bad server state: 9  Problem: Hi!  we've experiencing an issue with pgbouncer. We have 3 instances with \"so_reuseport = 1\" option 2 instance fail in same tim\n\nSOURCE: https://github.com/pgbouncer/pgbouncer/issues/1092\n- (0.675) Title: PGBOUNCER \"server conn crashed?\" Error  Problem: Pgbouncer returns this error frequently on many of my database connections. I can't figure out what exactly is causing this error.\r \r `2024-06-12 13:02:23.005 +03 [2865569] LOG C-0x560\n\nSOURCE: https://github.com/pgbouncer/pgbouncer/issues/847\n- (0.662) Title: FATAL ERROR - pgbouncer exit - @src/server.c:590 in function server_proto(): server_proto: server in bad state: 14  Problem: **We have a pgbouncer running with theres version:**\r PgBouncer 1.19.0\r libevent 2.1.11-stable\r adns: c-ares\n\nSOURCE: https://github.com/pgbouncer/pgbouncer/issues/826\n- (0.623) Title: pgbouncer crash due to put_in_order: found existing elem  Problem: Had a rather unfortunate crash this morning under relatively heavy load:\r \r ```\r PgBouncer 1.18.0, libevent 2.1.8-stable (epoll), adns: c-ares 1.14.0, tls: OpenSSL 1.\n\nSOURCE: https://github.com/pgbouncer/pgbouncer/issues/1086\n- (0.610) Title: Establishing more client connections than max_client_conn rejects all connections  Problem: Pgbouncer Version: `v1.17`\r \r `pgbouncer.ini` : \r \r ```\r [databases]\r     storagegopg_1 = host=<rds-endpoint> port=5432 dbname=storagegopg po\n\nSOURCE: https://github.com/pgbouncer/pgbouncer/issues/975\n- (0.594) Title: (bug or feature) In case of incorrect connection string \"infinite\" error in pgbouncer/postgresql logs >FATAL: database \"*\" does not exist  Problem: **psql -h xxx -U yyu6576 -d fgh456 -p 6432**\r \r **pgbouncer.ini**\r ```\r [databases]\n\nSOURCE: https://github.com/pgbouncer/pgbouncer/issues/1198\n- (0.548) Title: SIGQUIT in 1.23.* still Not Compatible with old SIGTERM  Problem: ### Issue Summary\r The behavior of exit codes for signals has changed in pgbouncer version 1.23.*, causing incompatibility issues, particularly in systemd units config\n\nSOURCE: https://github.com/pgbouncer/pgbouncer/issues/1207\n- (0.548) Title: PGbouncer 1.23.0 doesn't create unix sockets on HUP  Problem: You have to restart PGB for it to create sockets.\r \r Replication: \r 1: add a pgbouncer systemd file\r ```\r [Service]\r Type=simple\r User=ubuntu\r ExecStart=/usr/local/bin/pgb"
+}

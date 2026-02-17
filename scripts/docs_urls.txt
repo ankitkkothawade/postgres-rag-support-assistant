@@ -1,0 +1,30 @@
+# PostgreSQL documentation URLs for Support Copilot (v1)
+
+# Connection & Resource Management
+https://www.postgresql.org/docs/current/runtime-config-connection.html
+https://www.postgresql.org/docs/current/runtime-config-resource.html
+
+# Query Planning & Execution Mechanics
+https://www.postgresql.org/docs/current/runtime-config-query.html
+https://www.postgresql.org/docs/current/using-explain.html
+https://www.postgresql.org/docs/current/planner-stats.html
+
+# Locking & Concurrency
+https://www.postgresql.org/docs/current/explicit-locking.html
+https://www.postgresql.org/docs/current/transaction-iso.html
+
+# Monitoring & Diagnostics
+https://www.postgresql.org/docs/current/monitoring-stats.html
+https://www.postgresql.org/docs/current/monitoring-locks.html
+https://www.postgresql.org/docs/current/monitoring.html
+
+
+# Autovacuum & Maintenance (mechanics only)
+https://www.postgresql.org/docs/current/routine-vacuuming.html
+https://www.postgresql.org/docs/current/runtime-config-vacuum.html
+
+
+# Errors & Operational Behavior
+https://www.postgresql.org/docs/current/errcodes-appendix.html
+https://www.postgresql.org/docs/current/server-shutdown.html
+https://www.postgresql.org/docs/current/wal-configuration.html

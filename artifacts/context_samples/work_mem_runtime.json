@@ -1,0 +1,44 @@
+{
+  "query": "what should I set work_mem to on my 64GB server with 500 connections",
+  "decision": {
+    "confidence": "low",
+    "reason": "hard_runtime_context_requires_clarification",
+    "top1_score": 0.6591900587081909,
+    "top2_score": 0.5506088137626648,
+    "gap": 0.10858124494552612,
+    "sources": [
+      "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+    ]
+  },
+  "k": 8,
+  "evidence": [
+    {
+      "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "snippets": [
+        {
+          "chunk_id": "e365f43381fcca77",
+          "score": 0.6591900587081909,
+          "text": "max_connections , so that every session can have a prepared transaction pending.  When running a standby server, you must set this parameter to the same or higher value than on the primary server. Otherwise, queries will not be allowed in t"
+        },
+        {
+          "chunk_id": "85bf211faf2ce81f",
+          "score": 0.5506088137626648,
+          "text": "and  ANALYZE  when passing the  BUFFER_USAGE_LIMIT  option. Higher settings can allow  VACUUM  and  ANALYZE  to run more quickly, but having too large a setting may cause too many other useful pages to be evicted from shared buffers.  logic"
+        }
+      ]
+    },
+    {
+      "url": "https://github.com/pgbouncer/pgbouncer/issues/1037",
+      "snippets": [
+        {
+          "chunk_id": "issue-1037",
+          "score": 0.4731135070323944,
+          "text": "Title: 63k file descriptor used for 400 connetions - Too many open files  Problem: Hi,\r Im facing a difficult issue with pgbouncer and postgres in production. I administrate a BDD cluster (haproxy + patroni + pgbouncer + postgres) for 4 yea"
+        }
+      ]
+    }
+  ],
+  "context": "SOURCE: https://www.postgresql.org/docs/current/runtime-config-resource.html\n- (0.659) max_connections , so that every session can have a prepared transaction pending.  When running a standby server, you must set this parameter to the same or higher value than on the primary server. Otherwise, queries will not be allowed in t\n- (0.551) and  ANALYZE  when passing the  BUFFER_USAGE_LIMIT  option. Higher settings can allow  VACUUM  and  ANALYZE  to run more quickly, but having too large a setting may cause too many other useful pages to be evicted from shared buffers.  logic\n\nSOURCE: https://github.com/pgbouncer/pgbouncer/issues/1037\n- (0.473) Title: 63k file descriptor used for 400 connetions - Too many open files  Problem: Hi,\r Im facing a difficult issue with pgbouncer and postgres in production. I administrate a BDD cluster (haproxy + patroni + pgbouncer + postgres) for 4 yea"
+}
