@@ -1,0 +1,12 @@
+{
+  "query": "postgres blocked query how to see blocking pid",
+  "status": "ok",
+  "answer": "Answer:\nUse the pg_locks view to inspect outstanding locks and identify blocking activity.\n\nWhy:\nThe retrieved PostgreSQL documentation states that pg_locks allows administrators to view information about outstanding locks in the lock manager, which is the relevant starting point for diagnosing blocked queries.\n\nCitations:\nhttps://www.postgresql.org/docs/current/monitoring-locks.html",
+  "citations": [
+    "https://www.postgresql.org/docs/current/monitoring-locks.html"
+  ],
+  "evidence_count": 1,
+  "notes": "Answer must be grounded in citations above. If citations don’t support the claims, abstain.",
+  "raw_llm_answer": null,
+  "context_preview": "SOURCE: https://www.postgresql.org/docs/current/monitoring-locks.html\n- (0.413) pg_locks  view appear in  Section 53.13 . For more information on locking and managing concurrency with  PostgreSQL , refer to  Chapter 13 .               27.2. The Cumulative Statistics System       27.4. Progress Reporting"
+}

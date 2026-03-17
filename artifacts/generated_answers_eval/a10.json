@@ -1,0 +1,12 @@
+{
+  "query": "how to find and terminate the blocking session in postgres",
+  "status": "abstain",
+  "reason": "llm_abstained_on_available_evidence",
+  "answer": null,
+  "citations": [
+    "https://www.postgresql.org/docs/current/monitoring-locks.html"
+  ],
+  "notes": "I’m not confident enough to answer without more runtime context (workload, schema, logs, or metrics).",
+  "raw_llm_answer": "I don't have enough evidence to answer this safely.\n\nCitations:\n",
+  "context_preview": "SOURCE: https://www.postgresql.org/docs/current/monitoring-locks.html\n- (0.448) pg_locks  system table. It allows the database administrator to view information about the outstanding locks in the lock manager. For example, this capability can be used to:  View all the locks currently outstanding, all the locks on relat"
+}

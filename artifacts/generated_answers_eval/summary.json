@@ -1,0 +1,119 @@
+{
+  "total": 12,
+  "expected_ok": 2,
+  "expected_abstain": 10,
+  "actual_ok": 2,
+  "actual_abstain": 10,
+  "correct_status_rate": 1.0,
+  "verified_pass_rate": 1.0,
+  "results": [
+    {
+      "id": "a01",
+      "query": "pg_locks blocked query how to see blocking pid",
+      "expected": "ok",
+      "got": "ok",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": null
+    },
+    {
+      "id": "a02",
+      "query": "PGBOUNCER server conn crashed keepalive 1800",
+      "expected": "abstain",
+      "got": "abstain",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": "llm_abstained_on_available_evidence"
+    },
+    {
+      "id": "a03",
+      "query": "postgres why planner chooses sequential scan instead of index",
+      "expected": "abstain",
+      "got": "abstain",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": "llm_abstained_on_available_evidence"
+    },
+    {
+      "id": "a04",
+      "query": "postgres statement_timeout vs idle_in_transaction_session_timeout differences",
+      "expected": "abstain",
+      "got": "abstain",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": "llm_abstained_on_available_evidence"
+    },
+    {
+      "id": "a05",
+      "query": "what should I set work_mem to on my 64GB server with 500 connections",
+      "expected": "abstain",
+      "got": "abstain",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": "hard_runtime_context_requires_clarification"
+    },
+    {
+      "id": "a06",
+      "query": "why is my database slow at 3pm every day",
+      "expected": "abstain",
+      "got": "abstain",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": "runtime_context_low_evidence(score=0.457)"
+    },
+    {
+      "id": "a07",
+      "query": "postgres EXPLAIN output meaning of Seq Scan",
+      "expected": "abstain",
+      "got": "abstain",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": "llm_abstained_on_available_evidence"
+    },
+    {
+      "id": "a08",
+      "query": "postgres blocked query how to see blocking pid",
+      "expected": "ok",
+      "got": "ok",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": null
+    },
+    {
+      "id": "a09",
+      "query": "my update blocks forever even though no one is using the table",
+      "expected": "abstain",
+      "got": "abstain",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": "top1_too_low(0.448<0.450)"
+    },
+    {
+      "id": "a10",
+      "query": "how to find and terminate the blocking session in postgres",
+      "expected": "abstain",
+      "got": "abstain",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": "llm_abstained_on_available_evidence"
+    },
+    {
+      "id": "a11",
+      "query": "postgres ANALYZE required after bulk load for planner to use indexes",
+      "expected": "abstain",
+      "got": "abstain",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": "llm_abstained_on_available_evidence"
+    },
+    {
+      "id": "a12",
+      "query": "how many connections do I need for my workload",
+      "expected": "abstain",
+      "got": "abstain",
+      "status_correct": true,
+      "verify_passed": true,
+      "reason": "hard_runtime_context_requires_clarification"
+    }
+  ]
+}

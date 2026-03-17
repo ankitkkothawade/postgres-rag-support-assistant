@@ -1,0 +1,10 @@
+{
+  "query": "what should I set work_mem to on my 64GB server with 500 connections",
+  "status": "abstain",
+  "reason": "hard_runtime_context_requires_clarification",
+  "answer": null,
+  "citations": [
+    "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+  ],
+  "notes": "I’m not confident enough to answer without more runtime context (workload, schema, logs, or metrics)."
+}

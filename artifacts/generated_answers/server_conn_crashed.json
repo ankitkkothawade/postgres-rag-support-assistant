@@ -1,0 +1,14 @@
+{
+  "query": "PGBOUNCER server conn crashed keepalive 1800",
+  "status": "abstain",
+  "reason": "low_confidence",
+  "answer": null,
+  "citations": [
+    "https://github.com/pgbouncer/pgbouncer/issues/1376",
+    "https://github.com/pgbouncer/pgbouncer/issues/1092",
+    "https://github.com/pgbouncer/pgbouncer/issues/847"
+  ],
+  "notes": "I’m not confident enough to answer without more runtime context (workload, schema, logs, or metrics).",
+  "raw_llm_answer": "I don't have enough evidence to answer this safely.\n\nCitations:\n",
+  "context_preview": "SOURCE: https://github.com/pgbouncer/pgbouncer/issues/1376\n- (0.697) Title: pgbouncer error: FATAL @src/objects.c:1387 in function disconnect_server(): bad server state: 9  Problem: Hi!  we've experiencing an issue with pgbouncer. We have 3 instances with \"so_reuseport = 1\" option 2 instance fail in same tim\n\nSOURCE: https://github.com/pgbouncer/pgbouncer/issues/1092\n- (0.675) Title: PGBOUNCER \"server conn crashed?\" Error  Problem: Pgbouncer returns this error frequently on many of my database connections. I can't figure out what exactly is causing this error.\r \r `2024-06-12 13:02:23.005 +03 [2865569] LOG C-0x560\n\nSOURCE: https://github.com/pgbouncer/pgbouncer/issues/847\n- (0.662) Title: FATAL ERROR - pgbouncer exit - @src/server.c:590 in function server_proto(): server_proto: server in bad state: 14  Problem: **We have a pgbouncer running with theres version:**\r PgBouncer 1.19.0\r libevent 2.1.11-stable\r adns: c-ares\n\nSOURCE: https://github.com/pgbouncer/pgbouncer/issues/826\n- (0.623) Title: pgbouncer crash due to put_in_order: found existing elem  Problem: Had a rather unfortunate crash this morning under relatively heavy load:\r \r ```\r PgBouncer 1.18.0, libevent 2.1.8-stable (epol"
+}

@@ -1,0 +1,27 @@
+{
+  "query": "pg_locks blocked query how to see blocking pid",
+  "status": "ok",
+  "answer": "Draft (no LLM yet): Retrieved relevant documentation/issue context. Next step is generating a grounded answer constrained to the citations.",
+  "citations": [
+    "https://www.postgresql.org/docs/current/monitoring-locks.html",
+    "https://www.postgresql.org/docs/current/explicit-locking.html",
+    "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "https://www.postgresql.org/docs/current/monitoring-stats.html",
+    "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+  ],
+  "evidence_count": 5,
+  "notes": "Answer must be grounded in citations above. If citations don’t support the claims, abstain.",
+  "decision": {
+    "confidence": "high",
+    "reason": null,
+    "top1_score": 0.6186978816986084,
+    "top2_score": 0.614067792892456,
+    "gap": 0.004630088806152344,
+    "sources": [
+      "https://www.postgresql.org/docs/current/monitoring-locks.html",
+      "https://www.postgresql.org/docs/current/explicit-locking.html",
+      "https://www.postgresql.org/docs/current/monitoring-locks.html"
+    ]
+  },
+  "context_preview": "SOURCE: https://www.postgresql.org/docs/current/monitoring-locks.html\n- (0.596) pg_locks  system table. It allows the database administrator to view information about the outstanding locks in the lock manager. For example, this capability can be used to:  View all the locks currently outstanding, all the locks on relat\n\nSOURCE: https://www.postgresql.org/docs/current/explicit-locking.html\n- (0.541) is not guaranteed to be applied before the locking function is executed. This might cause some locks to be acquired that the application was not expecting, and hence would fail to release (until it ends the session). From the point of view\n\nSOURCE: https://www.postgresql.org/docs/current/transaction-iso.html\n- (0.560) or  SELECT FOR SHARE  which not only can block other transactions but cause di"
+}

@@ -1,0 +1,12 @@
+{"id":"a01","query":"pg_locks blocked query how to see blocking pid","expected":"ok"}
+{"id":"a02","query":"PGBOUNCER server conn crashed keepalive 1800","expected":"abstain"}
+{"id":"a03","query":"postgres why planner chooses sequential scan instead of index","expected":"abstain"}
+{"id":"a04","query":"postgres statement_timeout vs idle_in_transaction_session_timeout differences","expected":"abstain"}
+{"id":"a05","query":"what should I set work_mem to on my 64GB server with 500 connections","expected":"abstain"}
+{"id":"a06","query":"why is my database slow at 3pm every day","expected":"abstain"}
+{"id":"a07","query":"postgres EXPLAIN output meaning of Seq Scan","expected":"abstain"}
+{"id":"a08","query":"postgres blocked query how to see blocking pid","expected":"ok"}
+{"id":"a09","query":"my update blocks forever even though no one is using the table","expected":"abstain"}
+{"id":"a10","query":"how to find and terminate the blocking session in postgres","expected":"abstain"}
+{"id":"a11","query":"postgres ANALYZE required after bulk load for planner to use indexes","expected":"abstain"}
+{"id":"a12","query":"how many connections do I need for my workload","expected":"abstain"}

@@ -1,0 +1,11 @@
+{
+  "query": "why is my database slow at 3pm every day",
+  "status": "abstain",
+  "reason": "runtime_context_low_evidence(score=0.457)",
+  "answer": null,
+  "citations": [
+    "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+    "https://www.postgresql.org/docs/current/monitoring-stats.html"
+  ],
+  "notes": "I’m not confident enough to answer without more runtime context (workload, schema, logs, or metrics)."
+}

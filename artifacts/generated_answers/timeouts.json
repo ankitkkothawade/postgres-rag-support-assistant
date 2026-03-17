@@ -1,0 +1,12 @@
+{
+  "query": "postgres statement_timeout vs idle_in_transaction_session_timeout differences",
+  "status": "abstain",
+  "reason": "llm_abstained_on_available_evidence",
+  "answer": null,
+  "citations": [
+    "https://www.postgresql.org/docs/current/monitoring-stats.html"
+  ],
+  "notes": "I’m not confident enough to answer without more runtime context (workload, schema, logs, or metrics).",
+  "raw_llm_answer": "I don't have enough evidence to answer this safely.\n\nCitations:\n",
+  "context_preview": "SOURCE: https://www.postgresql.org/docs/current/monitoring-stats.html\n- (0.533) The reported lag times are not predictions of how long it will take for the standby to catch with the sending server assuming the current rate of replay. Such a system would show similar times while new WAL is being generated, but would dif\n\nSOURCE: https://www.postgresql.org/docs/current/wal-configuration.html\n- (0.502) commit_delay  is to allow the cost of each flush operation to be amortized across concurrently committing transactions (potentially at the expense of transaction latency), it is necessary to quantify that cost before the setting can be chos\n\nSOURCE: https://www.postgresql.org/docs/current/transaction-iso.html\n- (0.498) ) are immediately visible to all other transactions and are not rolled back if the transaction that made the changes aborts. See  Section 9.17  and  Section 8.1.4 .  13.2.1. Read Committed Isolation Level  #  Read Committed  is the default"
+}

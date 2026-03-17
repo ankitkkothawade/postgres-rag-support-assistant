@@ -1,0 +1,14 @@
+{
+  "query": "postgres why planner chooses sequential scan instead of index",
+  "status": "abstain",
+  "reason": "llm_abstained_on_available_evidence",
+  "answer": null,
+  "citations": [
+    "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+    "https://www.postgresql.org/docs/current/using-explain.html",
+    "https://www.postgresql.org/docs/current/runtime-config-query.html"
+  ],
+  "notes": "I’m not confident enough to answer without more runtime context (workload, schema, logs, or metrics).",
+  "raw_llm_answer": "I don't have enough evidence to answer this safely.\n\nCitations:\n",
+  "context_preview": "SOURCE: https://www.postgresql.org/docs/current/routine-vacuuming.html\n- (0.650) PostgreSQL  query planner.  To update the visibility map, which speeds  index-only scans .  To protect against loss of very old data due to  transaction ID wraparound  or  multixact ID wraparound .  Each of these reasons dictates performing\n\nSOURCE: https://www.postgresql.org/docs/current/using-explain.html\n- (0.587) -------------------------------------------------------------------​-----------------------------------  Seq Scan on polygon_tbl (cost=0.00..1.09 rows=1 width=85) (actual time=0.023..0.023 rows=0.00 loops=1)  Filter: (f1 @> '((0.5,2))'::pol\n\nSOURCE: https://www.postgresql.org/docs/current/runtime-config-query.html\n- (0.564) )      #  Enables or disables the query planner's use of index-scan and index-only-scan plan types. The default is  on . Also see  enable_indexonlyscan .  enable_indexonlyscan  ( boolean )    #  Enables or disables the query planner's use o"
+}

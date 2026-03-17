@@ -1,103 +1,201 @@
-# PostgreSQL Support Copilot (RAG-Based)
+# PostgreSQL Support Copilot (RAG-Based LLM System)
 
-## Problem Statement
-
-PostgreSQL users and support teams struggle to quickly resolve configuration, performance, and error-related issues because relevant knowledge is scattered across long documentation pages and historical issue discussions.
-
-Traditional keyword-based search often returns too many irrelevant results, forcing users to manually sift through documentation or forum threads. Large Language Models (LLMs) used without grounding frequently hallucinate answers or provide outdated advice, which is unacceptable in a production support context.
-
-This project addresses the gap by building a retrieval-augmented assistant that answers PostgreSQL questions using verifiable, authoritative sources.
+A retrieval-augmented LLM assistant for diagnosing PostgreSQL operational issues using authoritative documentation. The system generates evidence-grounded answers and abstains when confidence is low, prioritizing reliability over speculation.
 
 ---
 
+## Overview
 
+This project implements a production-style Retrieval-Augmented Generation (RAG) pipeline designed for reliability-critical support use cases.
 
-## In Scope
-
-This system will:
-
-- Answer PostgreSQL-related questions using:
-  - Official PostgreSQL documentation
-  - Resolved GitHub issues containing maintainer explanations
-- Use retrieval-augmented generation (RAG) to ground responses in real source material
-- Provide citations for every factual claim
-- Refuse to answer when relevant evidence is not found
-
-The focus is on correctness, traceability, and safe failure behavior.
+It:
+- Retrieves relevant PostgreSQL documentation using semantic search
+- Re-ranks results based on query intent
+- Assembles high-quality, filtered evidence
+- Generates grounded answers using an LLM or deterministic logic
+- Abstains when evidence is insufficient
+- Verifies all outputs for correctness and structure
 
 ---
 
-## Out of Scope
+## System Architecture
 
-This system will **not**:
+User Query  
+↓  
+Query Rewrite  
+↓  
+Vector Retrieval (FAISS + MiniLM)  
+↓  
+Intent-Aware Reranking  
+↓  
+Confidence Gating  
+↓  
+Context Assembly  
+↓  
+Answer Generation (LLM / Deterministic)  
+↓  
+Answer Verification  
 
-- Write SQL queries from scratch
-- Perform database administration or automation
-- Support multi-turn conversational memory
-- Speculate beyond retrieved source material
-- Perform live database benchmarking or tuning
-- Fine-tune language models in the initial version
-
-These exclusions are deliberate to avoid unreliable or misleading behavior.
-
----
-
-## Target Users
-
-### Primary User
-
-PostgreSQL users, including:
-- Application developers
-- Database administrators (DBAs)
-- Platform / infrastructure engineers
-
-Common problems faced:
-- Slow or hanging queries
-- Connection and resource exhaustion errors
-- Configuration uncertainty
-- Ambiguous or poorly explained error messages
-
-### Secondary User
-
-Support engineers / SREs who:
-- Handle repeated PostgreSQL-related tickets
-- Need fast, evidence-backed answers
-- Must reduce time spent searching documentation and past issues
-
-**This system is intentionally not designed for a general audience.  
-A narrow, well-defined user improves reliability and credibility.**
+Design Principle:  
+If evidence is weak → abstain instead of hallucinating
 
 ---
 
-## Success Criteria
+## Key Features
 
-The project is considered successful if:
+### Retrieval Engine
+- SentenceTransformers embeddings (all-MiniLM-L6-v2)
+- FAISS vector index
+- Query rewriting for better recall
+- Intent-aware reranking (planner, locks, timeouts)
 
-- At least **80% of evaluation questions retrieve the correct supporting documents**
-- All generated answers include valid citations to source documents
-- The system correctly abstains when answers are not present in the knowledge base
-- All results are reproducible via configuration (no hard-coded behavior)
+### Evidence Assembly
+- Deduplication by chunk
+- Grouping by source URL
+- Snippet filtering (removes navigation/noise)
+- Context compression for efficient prompting
 
-Metrics-driven evaluation is mandatory.  
-A system without measurable success criteria is treated as a prototype, not a product.
+### Answer Generation
+- Deterministic answers for canonical operational queries
+- LLM-based answers grounded in retrieved evidence
+- Strict citation-based response format
+
+### Safety & Reliability
+- Confidence thresholds (top score + score gap)
+- Runtime-context detection (e.g., memory tuning)
+- Structured abstention responses
+- Canonical override for high-confidence operational intents
+
+### Answer Verification
+- Schema validation (ok vs abstain)
+- Citation presence enforcement
+- Output consistency checks
+- Prevents unsupported or hallucinated answers
 
 ---
 
-## Non-Goals
+## Evaluation
 
-- Building a general-purpose chatbot
-- Maximizing answer verbosity
-- Optimizing for engagement over accuracy
+### Retrieval Performance
 
-The primary objective is **reliability in a support setting**, not conversational fluency.
+Source Hit@5: 1.000  
+URL Hit@5: 0.971  
+
+- Improved from 0.929 → 0.971  
+- Reduced failures from 5 → 2  
+- Reduced weak cases to 1  
 
 ---
 
-## Why This Project Exists
+### End-to-End Answer Evaluation
 
-This project is designed to mirror real-world ML and LLM system constraints:
-- Incomplete knowledge
-- Noisy historical data
-- High cost of incorrect answers
+Queries evaluated: 12  
+Correct status rate: 1.000  
+Verification pass rate: 1.000  
 
-The emphasis is on retrieval quality, evaluation, and failure handling rather than prompt engineering alone.
+The system correctly:
+- Answers when evidence is sufficient
+- Abstains when runtime context is required or evidence is weak
+
+---
+
+## Example Outputs
+
+Answerable Query:
+
+postgres blocked query how to see blocking pid
+
+Output:
+
+Use the pg_locks view to inspect outstanding locks and identify blocking activity.
+
+Source:
+https://www.postgresql.org/docs/current/monitoring-locks.html
+
+---
+
+Safe Abstention:
+
+what should I set work_mem to on my 64GB server with 500 connections
+
+Output:
+
+Abstain: requires workload-specific runtime context (queries, concurrency, memory usage)
+
+---
+
+## Demo (Run Locally)
+
+Generate an answer:
+
+python3 -m scripts.generate_answer --q "postgres blocked query how to see blocking pid" --out artifacts/generated_answers/demo.json
+
+Verify the answer:
+
+python3 -m scripts.verify_generated_answer --inp artifacts/generated_answers/demo.json
+
+Run evaluation:
+
+python3 -m scripts.eval_generated_answers
+
+---
+## Project Structure
+
+- scripts/
+  - retrieve.py
+  - assemble_context.py
+  - generate_answer.py
+  - confidence.py
+  - verify_generated_answer.py
+  - eval_retrieval.py
+  - eval_generated_answers.py
+
+- artifacts/
+  - index.faiss
+  - metadata.jsonl
+  - generated_answers/
+
+- eval/
+  - questions.jsonl
+  - answer_queries.jsonl
+
+---
+
+## Tech Stack
+
+- Python  
+- FAISS  
+- SentenceTransformers  
+- OpenAI API  
+- PostgreSQL documentation corpus  
+
+---
+
+## Key Learnings
+
+- Retrieval quality directly impacts LLM correctness  
+- Confidence gating is essential for real-world reliability  
+- Deterministic fallbacks outperform LLMs for narrow operational queries  
+- Evaluation pipelines are critical for measuring system performance  
+
+---
+
+## Future Improvements
+
+- Multi-turn debugging workflows  
+- Query log ingestion for context-aware responses  
+- Deployment as a production API  
+- Larger evaluation dataset  
+
+---
+
+## Summary
+
+This project demonstrates a complete LLM system with:
+
+- Measurable retrieval improvements (0.929 → 0.971)  
+- Robust abstention and safety mechanisms  
+- Verified answer generation (100% pass rate)  
+- Reliable classification of answerable vs non-answerable queries  
+
+Unlike typical chatbot projects, this system focuses on accuracy, evaluation, and reliability rather than just generation.

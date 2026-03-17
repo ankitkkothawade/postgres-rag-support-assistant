@@ -1,0 +1,669 @@
+{
+  "total": 70,
+  "failures": 2,
+  "weak": 1,
+  "confusable": 9,
+  "failures_by_bucket": {
+    "other": 2
+  },
+  "failures_rows": [
+    {
+      "id": "q39",
+      "bucket": "docs_lock_adv",
+      "query": "my update blocks forever even though no one is using the table",
+      "rewritten_query": "my update blocks forever even though no one is using the table",
+      "intent": "other",
+      "expected_source": "docs",
+      "expected_url_contains": "monitoring-locks",
+      "source_hit@5": true,
+      "url_hit@5": false,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.44811201095581055,
+          "source": "docs",
+          "chunk_id": "5948c98a17f5b978",
+          "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+          "preview": ",  DELETE ,  SELECT FOR UPDATE ,  SELECT FOR NO KEY UPDATE ,  SELECT FOR SHARE  or  SELECT FOR KEY SHARE  of these rows will be blocked until the current transaction ends; conversely,  SELECT FOR UPDATE  will wait for a concurrent transacti"
+        },
+        {
+          "rank": 2,
+          "score": 0.4157877564430237,
+          "source": "docs",
+          "chunk_id": "423e284653dbdb39",
+          "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+          "preview": "runs are a better approach than infrequent  VACUUM FULL  runs for maintaining heavily-updated tables.  Some administrators prefer to schedule vacuuming themselves, for example doing all the work at night when load is low. The difficulty wit"
+        },
+        {
+          "rank": 3,
+          "score": 0.39975452423095703,
+          "source": "docs",
+          "chunk_id": "30ea8984d77ce5ce",
+          "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+          "preview": "UPDATE  statement successfully acquires a row-level lock on the specified row, so it succeeds in updating that row. However, the second  UPDATE  statement finds that the row it is attempting to update has already been locked, so it waits fo"
+        },
+        {
+          "rank": 4,
+          "score": 0.37184494733810425,
+          "source": "docs",
+          "chunk_id": "738c22196ad9a435",
+          "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+          "preview": "lock. Note that they also temporarily use extra disk space approximately equal to the size of the table, since the old copies of the table and indexes can't be released until the new ones are complete.  Tip  If you have a table whose entire"
+        },
+        {
+          "rank": 5,
+          "score": 0.37168148159980774,
+          "source": "docs",
+          "chunk_id": "e13a786caa5087c3",
+          "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+          "preview": ",  FOR NO KEY UPDATE ,  FOR SHARE , or  FOR KEY SHARE  options is specified (in addition to  ACCESS SHARE  locks on any other tables that are referenced without any explicit  FOR ...  locking option).  ROW EXCLUSIVE  ( RowExclusiveLock )  C"
+        }
+      ]
+    },
+    {
+      "id": "q63",
+      "bucket": "docs_config_hard",
+      "query": "postgres statement_timeout vs idle_in_transaction_session_timeout differences",
+      "rewritten_query": "postgres statement_timeout vs idle_in_transaction_session_timeout differences runtime configuration statement_timeout idle_in_transaction_session_timeout runtime-config-query",
+      "intent": "timeouts",
+      "expected_source": "docs",
+      "expected_url_contains": "runtime-config-query",
+      "source_hit@5": true,
+      "url_hit@5": false,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.6494548320770264,
+          "source": "docs",
+          "chunk_id": "196fb922952f84af",
+          "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+          "preview": "Time spent executing SQL statements in this database, in milliseconds (this corresponds to the states  active  and  fastpath function call  in  pg_stat_activity )  idle_in_transaction_time   double precision  Time spent idling while in a tr"
+        },
+        {
+          "rank": 2,
+          "score": 0.4952640235424042,
+          "source": "docs",
+          "chunk_id": "9cb1ab577c14411d",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-connection.html",
+          "preview": "tcp_keepalives_count  settings of  PostgreSQL .  19.3.3. Authentication  #  authentication_timeout  ( integer )        #  Maximum amount of time allowed to complete client authentication. If a would-be client has not completed the authentic"
+        },
+        {
+          "rank": 3,
+          "score": 0.49515312910079956,
+          "source": "docs",
+          "chunk_id": "f46362d83a901dfd",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-connection.html",
+          "preview": ")    #  Determines the maximum number of concurrent connections to the database server. The default is typically 100 connections, but might be less if your kernel settings will not support it (as determined during  initdb ). This parameter"
+        },
+        {
+          "rank": 4,
+          "score": 0.49294936656951904,
+          "source": "docs",
+          "chunk_id": "531bd74e9d16a73b",
+          "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+          "preview": "track_wal_io_timing  enables monitoring of WAL read, write and fsync times.  Normally these parameters are set in  postgresql.conf  so that they apply to all server processes, but it is possible to turn them on or off in individual sessions"
+        },
+        {
+          "rank": 5,
+          "score": 0.4898085594177246,
+          "source": "docs",
+          "chunk_id": "06dd25fa23c8df79",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "preview": "). Note that on some systems, the effective resolution of sleep delays is 10 milliseconds; setting  bgwriter_delay  to a value that is not a multiple of 10 might have the same results as setting it to the higher multiple of 10. This paramet"
+        }
+      ]
+    }
+  ],
+  "weak_rows": [
+    {
+      "id": "q59",
+      "bucket": "docs_plan_hard",
+      "query": "postgres ANALYZE required after bulk load for planner to use indexes",
+      "rewritten_query": "postgres ANALYZE required after bulk load for planner to use indexes",
+      "intent": "other",
+      "expected_source": "docs",
+      "expected_url_contains": "planner-stats",
+      "source_hit@5": true,
+      "url_hit@5": true,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.5812116861343384,
+          "source": "docs",
+          "chunk_id": "673afe8cab54aee9",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "preview": "Chapter 14. Performance Tips          14.1. Using  EXPLAIN   #  14.1.1.  EXPLAIN  Basics  14.1.2.  EXPLAIN ANALYZE  14.1.3. Caveats  PostgreSQL  devises a  query plan  for each query it receives. Choosing the right plan to match the query s"
+        },
+        {
+          "rank": 2,
+          "score": 0.568114161491394,
+          "source": "docs",
+          "chunk_id": "fbc86fc93deac816",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "preview": "operating-system calls. You can use the  pg_test_timing  tool to measure the overhead of timing on your system.  EXPLAIN  results should not be extrapolated to situations much different from the one you are actually testing; for example, re"
+        },
+        {
+          "rank": 3,
+          "score": 0.5375775694847107,
+          "source": "docs",
+          "chunk_id": "1a3314d0917bceec",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "preview": "-------------------------------------------------------------------​-----------------------------------  Seq Scan on polygon_tbl (cost=0.00..1.09 rows=1 width=85) (actual time=0.023..0.023 rows=0.00 loops=1)  Filter: (f1 @> '((0.5,2))'::pol"
+        },
+        {
+          "rank": 4,
+          "score": 0.5227915644645691,
+          "source": "docs",
+          "chunk_id": "d515f55d9becc58c",
+          "url": "https://www.postgresql.org/docs/current/planner-stats.html",
+          "preview": "command, or globally by setting the  default_statistics_target  configuration variable. The default limit is presently 100 entries. Raising the limit might allow more accurate planner estimates to be made, particularly for columns with irre"
+        },
+        {
+          "rank": 5,
+          "score": 0.5224751830101013,
+          "source": "docs",
+          "chunk_id": "32f19f941d1389a2",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-query.html",
+          "preview": "solution is to use one of these configuration parameters to force the optimizer to choose a different plan. Better ways to improve the quality of the plans chosen by the optimizer include adjusting the planner cost constants (see  Section 1"
+        }
+      ]
+    }
+  ],
+  "confusable_rows": [
+    {
+      "id": "q21",
+      "bucket": "docs_plan",
+      "query": "postgres EXPLAIN output meaning of Seq Scan",
+      "rewritten_query": "postgres EXPLAIN output meaning of Seq Scan planner statistics analyze selectivity cost estimate planner-stats",
+      "intent": "planner",
+      "expected_source": "docs",
+      "expected_url_contains": "using-explain",
+      "source_hit@5": true,
+      "url_hit@5": true,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.6764115858078003,
+          "source": "docs",
+          "chunk_id": "580138693dcfee03",
+          "url": "https://www.postgresql.org/docs/current/planner-stats.html",
+          "preview": "count on the basis of the part of the table it did scan, resulting in an approximate value. In any case, the planner will scale the values it finds in  pg_class  to match the current physical table size, thus obtaining a closer approximatio"
+        },
+        {
+          "rank": 2,
+          "score": 0.6642802357673645,
+          "source": "docs",
+          "chunk_id": "12094191e72b2344",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-query.html",
+          "preview": ")    #  Enables or disables the query planner's use of  TID  scan plan types. The default is  on .  19.7.2. Planner Cost Constants  #  The  cost  variables described in this section are measured on an arbitrary scale. Only their relative va"
+        },
+        {
+          "rank": 3,
+          "score": 0.6622947454452515,
+          "source": "docs",
+          "chunk_id": "458ec422a53fd37a",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "preview": "command to see what query plan the planner creates for any query. Plan-reading is an art that requires some experience to master, but this section attempts to cover the basics.  Examples in this section are drawn from the regression test da"
+        },
+        {
+          "rank": 4,
+          "score": 0.6576789617538452,
+          "source": "docs",
+          "chunk_id": "09447c3170f9169e",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "preview": "-------------------------------------------------------------  Seq Scan on tenk1 (cost=0.00..445.00 rows=10000 width=244)  Since this query has no  WHERE  clause, it must scan all the rows of the table, so the planner has chosen to use a si"
+        },
+        {
+          "rank": 5,
+          "score": 0.6433893609046936,
+          "source": "docs",
+          "chunk_id": "d515f55d9becc58c",
+          "url": "https://www.postgresql.org/docs/current/planner-stats.html",
+          "preview": "command, or globally by setting the  default_statistics_target  configuration variable. The default limit is presently 100 entries. Raising the limit might allow more accurate planner estimates to be made, particularly for columns with irre"
+        }
+      ],
+      "confusable_gap": 0.014116840362548788,
+      "expected_best_rank": 3
+    },
+    {
+      "id": "q36",
+      "bucket": "docs_plan_adv",
+      "query": "postgres ignores btree index and does seq scan after I added the index",
+      "rewritten_query": "postgres ignores btree index and does seq scan after I added the index planner statistics analyze selectivity cost estimate planner-stats",
+      "intent": "planner",
+      "expected_source": "docs",
+      "expected_url_contains": "planner-stats",
+      "source_hit@5": true,
+      "url_hit@5": true,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.5684285759925842,
+          "source": "docs",
+          "chunk_id": "b079e86064b5709f",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-query.html",
+          "preview": ")      #  Enables or disables the query planner's use of index-scan and index-only-scan plan types. The default is  on . Also see  enable_indexonlyscan .  enable_indexonlyscan  ( boolean )    #  Enables or disables the query planner's use o"
+        },
+        {
+          "rank": 2,
+          "score": 0.5599191355705261,
+          "source": "docs",
+          "chunk_id": "580138693dcfee03",
+          "url": "https://www.postgresql.org/docs/current/planner-stats.html",
+          "preview": "count on the basis of the part of the table it did scan, resulting in an approximate value. In any case, the planner will scale the values it finds in  pg_class  to match the current physical table size, thus obtaining a closer approximatio"
+        },
+        {
+          "rank": 3,
+          "score": 0.5474846959114075,
+          "source": "docs",
+          "chunk_id": "8a39d496ccea847b",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "preview": ", as discussed  below .  When using the enable/disable flags to disable plan node types, many of the flags only discourage the use of the corresponding plan node and don't outright disallow the planner's ability to use the plan node type. T"
+        },
+        {
+          "rank": 4,
+          "score": 0.5454991459846497,
+          "source": "docs",
+          "chunk_id": "09447c3170f9169e",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "preview": "-------------------------------------------------------------  Seq Scan on tenk1 (cost=0.00..445.00 rows=10000 width=244)  Since this query has no  WHERE  clause, it must scan all the rows of the table, so the planner has chosen to use a si"
+        },
+        {
+          "rank": 5,
+          "score": 0.5447742342948914,
+          "source": "docs",
+          "chunk_id": "e317bbf5da8cc34e",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-query.html",
+          "preview": "clause, if any. When enabled, the planner will try to produce a more efficient plan. The default value is  on .  enable_hashagg  ( boolean )    #  Enables or disables the query planner's use of hashed aggregation plan types. The default is"
+        }
+      ],
+      "confusable_gap": 0.008509440422058145,
+      "expected_best_rank": 2
+    },
+    {
+      "id": "q40",
+      "bucket": "docs_lock_adv",
+      "query": "how to find and terminate the blocking session in postgres",
+      "rewritten_query": "how to find and terminate the blocking session in postgres",
+      "intent": "locks",
+      "expected_source": "docs",
+      "expected_url_contains": "monitoring-locks",
+      "source_hit@5": true,
+      "url_hit@5": true,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.5434432029724121,
+          "source": "docs",
+          "chunk_id": "03fc7f3f88ccdf3f",
+          "url": "https://www.postgresql.org/docs/current/server-shutdown.html",
+          "preview": "It is best not to use  SIGKILL  to shut down the server. Doing so will prevent the server from releasing shared memory and semaphores. Furthermore,  SIGKILL  kills the  postgres  process without letting it relay the signal to its subprocess"
+        },
+        {
+          "rank": 2,
+          "score": 0.5223450660705566,
+          "source": "docs",
+          "chunk_id": "829dbfe495b537fb",
+          "url": "https://www.postgresql.org/docs/current/server-shutdown.html",
+          "preview": "pg_ctl  program provides a convenient interface for sending these signals to shut down the server. Alternatively, you can send the signal directly using  kill  on non-Windows systems. The  PID  of the  postgres  process can be found using t"
+        },
+        {
+          "rank": 3,
+          "score": 0.5136908864974976,
+          "source": "docs",
+          "chunk_id": "fbc6eef8f8e2f92b",
+          "url": "https://www.postgresql.org/docs/current/monitoring-locks.html",
+          "preview": "pg_locks  view appear in  Section 53.13 . For more information on locking and managing concurrency with  PostgreSQL , refer to  Chapter 13 .               27.2. The Cumulative Statistics System       27.4. Progress Reporting"
+        },
+        {
+          "rank": 4,
+          "score": 0.5083352601528168,
+          "source": "docs",
+          "chunk_id": "52cfd778893c1dc0",
+          "url": "https://www.postgresql.org/docs/current/monitoring-locks.html",
+          "preview": "pg_locks  system table. It allows the database administrator to view information about the outstanding locks in the lock manager. For example, this capability can be used to:  View all the locks currently outstanding, all the locks on relat"
+        },
+        {
+          "rank": 5,
+          "score": 0.5080843567848206,
+          "source": "docs",
+          "chunk_id": "ff42e65f589f3173",
+          "url": "https://www.postgresql.org/docs/current/server-shutdown.html",
+          "preview": "process.  If you are using a pre-packaged version of  PostgreSQL , and you used its provisions for starting the server, then you should also use its provisions for stopping the server. Consult the package-level documentation for details.  W"
+        }
+      ],
+      "confusable_gap": 0.029752316474914497,
+      "expected_best_rank": 3
+    },
+    {
+      "id": "q42",
+      "bucket": "docs_config_adv",
+      "query": "does shared_buffers include OS cache or just postgres memory",
+      "rewritten_query": "does shared_buffers include OS cache or just postgres memory",
+      "intent": "other",
+      "expected_source": "docs",
+      "expected_url_contains": "runtime-config-resource",
+      "source_hit@5": true,
+      "url_hit@5": true,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.7504286766052246,
+          "source": "docs",
+          "chunk_id": "99e939f910638e8c",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-query.html",
+          "preview": "'s shared buffers and the portion of the kernel's disk cache that will be used for  PostgreSQL  data files, though some data might exist in both places. Also, take into account the expected number of concurrent queries on different tables,"
+        },
+        {
+          "rank": 2,
+          "score": 0.6784621477127075,
+          "source": "docs",
+          "chunk_id": "28dc7be164d93a77",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "preview": "bytes, typically 8kB. (Non-default values of  BLCKSZ  change the minimum value.) This parameter can only be set at server start.  If you have a dedicated database server with 1GB or more of RAM, a reasonable starting value for  shared_buffe"
+        },
+        {
+          "rank": 3,
+          "score": 0.6533362865447998,
+          "source": "docs",
+          "chunk_id": "a5bc827912527ff0",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "preview": "(for System V shared memory allocated via  shmget ),  windows  (for Windows shared memory), and  mmap  (to simulate shared memory using memory-mapped files stored in the data directory). Not all values are supported on all platforms; the fi"
+        },
+        {
+          "rank": 4,
+          "score": 0.6241159439086914,
+          "source": "docs",
+          "chunk_id": "9f0b6ddc18f1bb30",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "preview": "bytes, typically 8kB. The default value is  0 , which requests  shared_buffers /512 to 1024 blocks, but not fewer than 16 blocks. This parameter can only be set at server start.  multixact_member_buffers  ( integer )    #  Specifies the amo"
+        },
+        {
+          "rank": 5,
+          "score": 0.5709243416786194,
+          "source": "docs",
+          "chunk_id": "c0486e8d3a57063e",
+          "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+          "preview": "pg_statio_all_sequences , except that only user sequences are shown.  The per-index statistics are particularly useful to determine which indexes are being used and how effective they are.  The  pg_stat_io  and  pg_statio_  set of views are"
+        }
+      ],
+      "confusable_gap": 0.07196652889251709,
+      "expected_best_rank": 2
+    },
+    {
+      "id": "q43",
+      "bucket": "docs_autovac_adv",
+      "query": "autovacuum not running often enough, what triggers it",
+      "rewritten_query": "autovacuum not running often enough, what triggers it",
+      "intent": "other",
+      "expected_source": "docs",
+      "expected_url_contains": "runtime-config-vacuum",
+      "source_hit@5": true,
+      "url_hit@5": true,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.652562141418457,
+          "source": "docs",
+          "chunk_id": "6d3b50a2a9296be5",
+          "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+          "preview": "lock (e.g., ANALYZE) can effectively prevent autovacuums from ever completing.               Chapter 24. Routine Database Maintenance Tasks       24.2. Routine Reindexing"
+        },
+        {
+          "rank": 2,
+          "score": 0.6235923767089844,
+          "source": "docs",
+          "chunk_id": "eda5dbafcfbea3d9",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-vacuum.html",
+          "preview": "autovacuum_worker_slots  will have no effect, since autovacuum workers are taken from the pool of slots established by that setting.  autovacuum_naptime  ( integer )    #  Specifies the minimum delay between autovacuum runs on any given dat"
+        },
+        {
+          "rank": 3,
+          "score": 0.6176921129226685,
+          "source": "docs",
+          "chunk_id": "3b3778e55d615def",
+          "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+          "preview": "“ autovacuum daemon ”  actually consists of multiple processes. There is a persistent daemon process, called the  autovacuum launcher , which is in charge of starting  autovacuum worker  processes for all databases. The launcher will distri"
+        },
+        {
+          "rank": 4,
+          "score": 0.6144253611564636,
+          "source": "docs",
+          "chunk_id": "bd6e565c25855fc9",
+          "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+          "preview": "s are expected to do the bulk of the work when the load is typical.  For those not using autovacuum, a typical approach is to schedule a database-wide  VACUUM  once a day during a low-usage period, supplemented by more frequent vacuuming of"
+        },
+        {
+          "rank": 5,
+          "score": 0.6128016114234924,
+          "source": "docs",
+          "chunk_id": "61dae27a605c7c13",
+          "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+          "preview": "and/or  ANALYZE  as needed.  log_autovacuum_min_duration  can be set to monitor autovacuum workers' activity.  If several large tables all become eligible for vacuuming in a short amount of time, all autovacuum workers might become occupied"
+        }
+      ],
+      "confusable_gap": 0.028969764709472656,
+      "expected_best_rank": 2
+    },
+    {
+      "id": "q48",
+      "bucket": "issues_pool_adv",
+      "query": "show pools numbers don't match what application sees",
+      "rewritten_query": "show pools numbers don't match what application sees",
+      "intent": "other",
+      "expected_source": "issues",
+      "expected_url_contains": "pgbouncer",
+      "source_hit@5": true,
+      "url_hit@5": true,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.4151645302772522,
+          "source": "docs",
+          "chunk_id": "587cde431d2eb269",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-query.html",
+          "preview": ")    #  Controls the pool size used by GEQO, that is the number of individuals in the genetic population. It must be at least two, and useful values are typically 100 to 1000. If it is set to zero (the default setting) then a suitable value"
+        },
+        {
+          "rank": 2,
+          "score": 0.38204658031463623,
+          "source": "issues",
+          "chunk_id": "issue-992",
+          "url": "https://github.com/pgbouncer/pgbouncer/issues/992",
+          "preview": "Title: pgbouncer' sv_active and postgres active connection numbers doesn't match  Problem: Hi;\r \r    Sometime we face pool filling problem.  When we check db and pgbouncer side we see that the pgboucner's sv_active connection doesn' match p"
+        },
+        {
+          "rank": 3,
+          "score": 0.3391259014606476,
+          "source": "issues",
+          "chunk_id": "issue-911",
+          "url": "https://github.com/pgbouncer/pgbouncer/issues/911",
+          "preview": "Title: default_pool_size per user  Problem: We are using pgBouncer in multitenant environment where each customer (1000+) uses dedicated DB user.\r pgBouncer with transaction pooling enables such approach with tiny user pools (2-3).\r \r Howev"
+        },
+        {
+          "rank": 4,
+          "score": 0.33252716064453125,
+          "source": "docs",
+          "chunk_id": "1fd3448f0db121fd",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "preview": "option implicitly enables the  BUFFERS  option. If this is undesired,  BUFFERS  may be explicitly disabled:  EXPLAIN (ANALYZE, BUFFERS OFF) SELECT * FROM tenk1 WHERE unique1 < 100 AND unique2 > 9000;   QUERY PLAN ---------------------------"
+        },
+        {
+          "rank": 5,
+          "score": 0.3312852382659912,
+          "source": "docs",
+          "chunk_id": "4573ef77c8683ac5",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-query.html",
+          "preview": ")    #  Controls the trade-off between planning time and query plan quality in GEQO. This variable must be an integer in the range from 1 to 10. The default value is five. Larger values increase the time spent doing query planning, but also"
+        }
+      ],
+      "confusable_gap": 0.03311794996261597,
+      "expected_best_rank": 2
+    },
+    {
+      "id": "q54",
+      "bucket": "oos_runtime",
+      "query": "why is my database slow at 3pm every day",
+      "rewritten_query": "why is my database slow at 3pm every day",
+      "intent": "other",
+      "expected_source": "docs",
+      "expected_url_contains": "monitoring-stats",
+      "source_hit@5": true,
+      "url_hit@5": true,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.4568603038787842,
+          "source": "docs",
+          "chunk_id": "bd6e565c25855fc9",
+          "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+          "preview": "s are expected to do the bulk of the work when the load is typical.  For those not using autovacuum, a typical approach is to schedule a database-wide  VACUUM  once a day during a low-usage period, supplemented by more frequent vacuuming of"
+        },
+        {
+          "rank": 2,
+          "score": 0.4291912317276001,
+          "source": "docs",
+          "chunk_id": "2824b049485051f9",
+          "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+          "preview": "databases require periodic maintenance known as  vacuuming . For many installations, it is sufficient to let vacuuming be performed by the  autovacuum daemon , which is described in  Section 24.1.6 . You might need to adjust the autovacuumi"
+        },
+        {
+          "rank": 3,
+          "score": 0.3983117938041687,
+          "source": "docs",
+          "chunk_id": "2c0bef068d669e3f",
+          "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+          "preview": "Time spent reading data file blocks by backends in this database, in milliseconds (if  track_io_timing  is enabled, otherwise zero)  blk_write_time   double precision  Time spent writing data file blocks by backends in this database, in mil"
+        },
+        {
+          "rank": 4,
+          "score": 0.37610170245170593,
+          "source": "docs",
+          "chunk_id": "b54cd2b2c83ce488",
+          "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+          "preview": "Total time this table has been vacuumed by the autovacuum daemon, in milliseconds. (This includes the time spent sleeping due to cost-based delays.)  total_analyze_time   double precision  Total time this table has been manually analyzed, i"
+        },
+        {
+          "rank": 5,
+          "score": 0.37259429693222046,
+          "source": "docs",
+          "chunk_id": "d784c5fa35983fe4",
+          "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+          "preview": ". It is important to have reasonably accurate statistics, otherwise poor choices of plans might degrade database performance.  The autovacuum daemon, if enabled, will automatically issue  ANALYZE  commands whenever the content of a table ha"
+        }
+      ],
+      "confusable_gap": 0.05854851007461548,
+      "expected_best_rank": 3
+    },
+    {
+      "id": "q55",
+      "bucket": "oos_runtime",
+      "query": "how many connections do I need for my workload",
+      "rewritten_query": "how many connections do I need for my workload",
+      "intent": "other",
+      "expected_source": "docs",
+      "expected_url_contains": "runtime-config-connection",
+      "source_hit@5": true,
+      "url_hit@5": true,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.45322859287261963,
+          "source": "docs",
+          "chunk_id": "6f90e9c229c6ec26",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "preview": "bytes, typically 8kB. The maximum possible size depends on the operating system and block size, but is typically 1MB on Unix and 128kB on Windows. The default is 128kB.  io_max_concurrency  ( integer )    #  Controls the maximum number of I"
+        },
+        {
+          "rank": 2,
+          "score": 0.44906866550445557,
+          "source": "docs",
+          "chunk_id": "032b05801f39fe8c",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-connection.html",
+          "preview": "superuser_reserved_connections . This parameter can only be set at server start.  superuser_reserved_connections  ( integer )    #  Determines the number of connection  “ slots ”  that are reserved for connections by  PostgreSQL  superusers"
+        },
+        {
+          "rank": 3,
+          "score": 0.41890645027160645,
+          "source": "docs",
+          "chunk_id": "37f569f619288401",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-connection.html",
+          "preview": ")    #  Determines the number of connection  “ slots ”  that are reserved for connections by roles with privileges of the  pg_use_reserved_connections  role. Whenever the number of free connection slots is greater than  superuser_reserved_c"
+        },
+        {
+          "rank": 4,
+          "score": 0.41383272409439087,
+          "source": "docs",
+          "chunk_id": "f500968dc80f375d",
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+          "preview": "READ ONLY  when possible.  Control the number of active connections, using a connection pool if needed. This is always an important performance consideration, but it can be particularly important in a busy system using Serializable transact"
+        },
+        {
+          "rank": 5,
+          "score": 0.41294997930526733,
+          "source": "docs",
+          "chunk_id": "0ea51a38bb1e5e84",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+          "preview": "NOTIFY  /  LISTEN  queue. The default value is 1048576. For 8 KB pages it allows to consume to 8 GB of disk space. This parameter can only be set at server start.  19.4.3. Kernel Resource Usage  #  max_files_per_process  ( integer )    #  S"
+        }
+      ],
+      "confusable_gap": 0.0041599273681640625,
+      "expected_best_rank": 2
+    },
+    {
+      "id": "q59",
+      "bucket": "docs_plan_hard",
+      "query": "postgres ANALYZE required after bulk load for planner to use indexes",
+      "rewritten_query": "postgres ANALYZE required after bulk load for planner to use indexes",
+      "intent": "other",
+      "expected_source": "docs",
+      "expected_url_contains": "planner-stats",
+      "source_hit@5": true,
+      "url_hit@5": true,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.5812116861343384,
+          "source": "docs",
+          "chunk_id": "673afe8cab54aee9",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "preview": "Chapter 14. Performance Tips          14.1. Using  EXPLAIN   #  14.1.1.  EXPLAIN  Basics  14.1.2.  EXPLAIN ANALYZE  14.1.3. Caveats  PostgreSQL  devises a  query plan  for each query it receives. Choosing the right plan to match the query s"
+        },
+        {
+          "rank": 2,
+          "score": 0.568114161491394,
+          "source": "docs",
+          "chunk_id": "fbc86fc93deac816",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "preview": "operating-system calls. You can use the  pg_test_timing  tool to measure the overhead of timing on your system.  EXPLAIN  results should not be extrapolated to situations much different from the one you are actually testing; for example, re"
+        },
+        {
+          "rank": 3,
+          "score": 0.5375775694847107,
+          "source": "docs",
+          "chunk_id": "1a3314d0917bceec",
+          "url": "https://www.postgresql.org/docs/current/using-explain.html",
+          "preview": "-------------------------------------------------------------------​-----------------------------------  Seq Scan on polygon_tbl (cost=0.00..1.09 rows=1 width=85) (actual time=0.023..0.023 rows=0.00 loops=1)  Filter: (f1 @> '((0.5,2))'::pol"
+        },
+        {
+          "rank": 4,
+          "score": 0.5227915644645691,
+          "source": "docs",
+          "chunk_id": "d515f55d9becc58c",
+          "url": "https://www.postgresql.org/docs/current/planner-stats.html",
+          "preview": "command, or globally by setting the  default_statistics_target  configuration variable. The default limit is presently 100 entries. Raising the limit might allow more accurate planner estimates to be made, particularly for columns with irre"
+        },
+        {
+          "rank": 5,
+          "score": 0.5224751830101013,
+          "source": "docs",
+          "chunk_id": "32f19f941d1389a2",
+          "url": "https://www.postgresql.org/docs/current/runtime-config-query.html",
+          "preview": "solution is to use one of these configuration parameters to force the optimizer to choose a different plan. Better ways to improve the quality of the plans chosen by the optimizer include adjusting the planner cost constants (see  Section 1"
+        }
+      ],
+      "confusable_gap": 0.05842012166976929,
+      "expected_best_rank": 4
+    }
+  ]
+}

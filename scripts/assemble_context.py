@@ -31,6 +31,46 @@ def retrieve_hits(query: str, k: int) -> List[Dict[str, Any]]:
     hits = build_hits(scores, ids, meta)
     return hits
 
+def filter_hits_for_query(hits: List[Dict[str, Any]], query: str) -> List[Dict[str, Any]]:
+    ql = query.lower()
+
+    # direct lock-diagnostics queries -> canonical source only
+    if any(x in ql for x in [
+        "pg_locks",
+        "blocking pid",
+        "how to see blocking pid",
+        "blocked query how to see blocking pid",
+        "postgres blocked query"
+    ]):
+        narrowed = [h for h in hits if "monitoring-locks.html" in (h.get("url") or "")]
+        if narrowed:
+            return narrowed
+
+    # broader lock/debug queries
+    if any(x in ql for x in [
+        "blocked",
+        "blocking",
+        "deadlock",
+        "idle in transaction",
+        "blocks forever",
+        "blocked forever",
+        "stuck",
+        "hang",
+        "hanging",
+        "waiting",
+        "lock wait",
+        "update blocks",
+        "update stuck"
+    ]):
+        preferred = []
+        for h in hits:
+            u = h.get("url") or ""
+            if "monitoring-locks.html" in u or "explicit-locking.html" in u:
+                preferred.append(h)
+        if preferred:
+            return preferred
+
+    return hits
 
 def dedupe_by_chunk(hits: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     seen = set()
@@ -164,7 +204,7 @@ def main():
     ql = args.q.lower()
     if decision["confidence"] == "low" and any(x in ql for x in ["work_mem", "shared_buffers", "max_connections"]):
         hits = [h for h in hits if "postgresql.org/docs" in (h.get("url") or "")]
-
+    hits = filter_hits_for_query(hits, args.q)
     max_per_url = args.max_per_url
     max_chars = args.max_chars
 

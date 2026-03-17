@@ -1,0 +1,14 @@
+{
+  "query": "postgres EXPLAIN output meaning of Seq Scan",
+  "status": "abstain",
+  "reason": "llm_abstained_on_available_evidence",
+  "answer": null,
+  "citations": [
+    "https://www.postgresql.org/docs/current/monitoring-stats.html",
+    "https://www.postgresql.org/docs/current/using-explain.html",
+    "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+  ],
+  "notes": "I’m not confident enough to answer without more runtime context (workload, schema, logs, or metrics).",
+  "raw_llm_answer": "I don't have enough evidence to answer this safely.\n\nCitations:\n",
+  "context_preview": "SOURCE: https://www.postgresql.org/docs/current/monitoring-stats.html\n- (0.483) Number of disk blocks read in this database  blks_hit   bigint  Number of times disk blocks were found already in the buffer cache, so that a read was not necessary (this only includes hits in the PostgreSQL buffer cache, not the operating\n\nSOURCE: https://www.postgresql.org/docs/current/using-explain.html\n- (0.501) Basics  #  The structure of a query plan is a tree of  plan nodes . Nodes at the bottom level of the tree are scan nodes: they return raw rows from a table. There are different types of scan nodes for different table access methods: sequent\n\nSOURCE: https://www.postgresql.org/docs/current/runtime-config-resource.html\n- (0.520) )    #  Specifies the shared memory implementation that the server should use for the main shared memory region that holds  PostgreSQL 's shared buffers and other shared data. Possible values are  mmap  (for anonymous shared memory allocate"
+}

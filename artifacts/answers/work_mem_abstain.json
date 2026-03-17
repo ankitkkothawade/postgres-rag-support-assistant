@@ -1,0 +1,23 @@
+{
+  "query": "what should I set work_mem to on my 64GB server with 500 connections",
+  "status": "abstain",
+  "reason": "hard_runtime_context_requires_clarification",
+  "answer": null,
+  "citations": [
+    "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+  ],
+  "notes": "I’m not confident enough to answer without more runtime context (workload, schema, logs, or metrics).",
+  "decision": {
+    "confidence": "low",
+    "reason": "hard_runtime_context_requires_clarification",
+    "top1_score": 0.6591900587081909,
+    "top2_score": 0.5506088137626648,
+    "gap": 0.10858124494552612,
+    "sources": [
+      "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "https://www.postgresql.org/docs/current/runtime-config-resource.html",
+      "https://www.postgresql.org/docs/current/runtime-config-resource.html"
+    ]
+  },
+  "context_preview": "SOURCE: https://www.postgresql.org/docs/current/runtime-config-resource.html\n- (0.659) max_connections , so that every session can have a prepared transaction pending.  When running a standby server, you must set this parameter to the same or higher value than on the primary server. Otherwise, queries will not be allowed in t"
+}

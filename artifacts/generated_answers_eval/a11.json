@@ -1,0 +1,12 @@
+{
+  "query": "postgres ANALYZE required after bulk load for planner to use indexes",
+  "status": "abstain",
+  "reason": "llm_abstained_on_available_evidence",
+  "answer": null,
+  "citations": [
+    "https://www.postgresql.org/docs/current/using-explain.html"
+  ],
+  "notes": "I’m not confident enough to answer without more runtime context (workload, schema, logs, or metrics).",
+  "raw_llm_answer": "I don't have enough evidence to answer this safely.\n\nCitations:\n",
+  "context_preview": "SOURCE: https://www.postgresql.org/docs/current/using-explain.html\n- (0.568) operating-system calls. You can use the  pg_test_timing  tool to measure the overhead of timing on your system.  EXPLAIN  results should not be extrapolated to situations much different from the one you are actually testing; for example, re\n\nSOURCE: https://www.postgresql.org/docs/current/planner-stats.html\n- (0.523) command, or globally by setting the  default_statistics_target  configuration variable. The default limit is presently 100 entries. Raising the limit might allow more accurate planner estimates to be made, particularly for columns with irre\n\nSOURCE: https://www.postgresql.org/docs/current/runtime-config-query.html\n- (0.519) clause, if any. When enabled, the planner will try to produce a more efficient plan. The default value is  on .  enable_hashagg  ( boolean )    #  Enables or disables the query planner's use of hashed aggregation plan types. The default is"
+}

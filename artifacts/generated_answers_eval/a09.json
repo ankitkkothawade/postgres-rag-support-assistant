@@ -1,0 +1,10 @@
+{
+  "query": "my update blocks forever even though no one is using the table",
+  "status": "abstain",
+  "reason": "top1_too_low(0.448<0.450)",
+  "answer": null,
+  "citations": [
+    "https://www.postgresql.org/docs/current/explicit-locking.html"
+  ],
+  "notes": "I’m not confident enough to answer without more runtime context (workload, schema, logs, or metrics)."
+}
